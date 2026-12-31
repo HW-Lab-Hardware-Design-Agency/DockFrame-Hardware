@@ -1,6 +1,6 @@
 # Contributing to DockFrame Hardware
 
-Thank you for helping with DockFrame. These designs are open so that people can make their own cards and grow the DockFrame ecosystem together. This page explains how to report a problem, how to send a change and how to add a card of your own.
+Thank you for helping with [DockFrame](https://dockframe.com). These designs are open so that people can make their own cards and grow the [DockFrame](https://dockframe.com) ecosystem together. This page explains how to report a problem, how to send a change and how to add a card of your own.
 
 ## Ways to contribute
 
@@ -8,7 +8,7 @@ Thank you for helping with DockFrame. These designs are open so that people can 
 - Review a schematic or a layout and tell us what you would change.
 - Fix a documented issue.
 - Improve the README files.
-- Design your own card and add it to the DockFrame ecosystem.
+- Design your own card and add it to the [DockFrame](https://dockframe.com) ecosystem.
 
 ## Reporting an issue
 

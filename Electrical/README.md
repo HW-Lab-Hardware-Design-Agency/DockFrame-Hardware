@@ -1,6 +1,6 @@
 # Electrical
 
-KiCad 10 projects and fabrication outputs for the DockFrame cards.
+KiCad 10 projects and fabrication outputs for the [DockFrame](https://dockframe.com) cards.
 
 | Folder | Card | KiCad project file | PCB |
 |---|---|---|---|

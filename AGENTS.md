@@ -2,12 +2,12 @@
 
 ## Overview
 
-**DockFrame Hardware** holds the open hardware designs for four cards that fit the DockFrame
+**DockFrame Hardware** holds the open hardware designs for four cards that fit the [DockFrame](https://dockframe.com)
 modular USB-C hub. The main hub board is not in this repository.
 
 Each card has a KiCad 10 project, fabrication files and mechanical models.
 
-The designs are open so that people can make their own cards and add them to the DockFrame
+The designs are open so that people can make their own cards and add them to the [DockFrame](https://dockframe.com)
 ecosystem. A user may ask you to change an existing card or to help design a new one. For a new
 card, read [New Cards](#new-cards).
 
@@ -229,10 +229,10 @@ Write commit subjects in the imperative mood and name the technical change, for 
 
 ## License
 
-The DockFrame designs are licensed under the [CERN-OHL-S v2](LICENSE) (`CERN-OHL-S-2.0`).
+The [DockFrame](https://dockframe.com) designs are licensed under the [CERN-OHL-S v2](LICENSE) (`CERN-OHL-S-2.0`).
 Contributions are licensed the same way. Keep the copyright and licence notices.
 
 - Third-party symbols, footprints, 3D models and the generated `ibom.html` keep their own terms.
 - Do not add a file unless you can show it may be redistributed. Name the source and licence of
   new third-party material in the PR.
-- The licence gives no right to use the DockFrame name or logo.
+- The licence gives no right to use the [DockFrame](https://dockframe.com) name or logo.
