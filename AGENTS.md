@@ -203,9 +203,8 @@ change this can wait until the end of the review, but it must be done before the
 
 - The plugins run inside the KiCad PCB editor. If you cannot run them, tell the user which outputs
   are stale.
-- This repository does not document how the assembler-specific position files
-  (`fabrication/nextpcb/`, the Multimeter centroid files) and the Mini Hub GLB model are made. Do
-  not regenerate them by guessing. Tell the user they need an update.
+- This repository does not document how the Multimeter centroid files and the Mini Hub GLB model
+  are made. Do not regenerate them by guessing. Tell the user they need an update.
 - Bottom-side rotations in the position files follow KiCad's mirrored convention. The user must
   check the assembler's placement preview before approving an order.
 

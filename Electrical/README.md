@@ -22,7 +22,6 @@ KiCad 10 projects and fabrication outputs for the DockFrame cards.
 | `fabrication/bom.csv` | Bill of materials |
 | `fabrication/positions.csv`, `designators.csv` | Part positions and designators for assembly |
 | `fabrication/netlist.ipc` | IPC-D-356 netlist for electrical test |
-| `fabrication/nextpcb/` | Position file in one assembler's format (Power Supply and BreadBoard cards) |
 
 ## Notes
 
