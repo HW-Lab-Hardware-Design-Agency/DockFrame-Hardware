@@ -5,8 +5,7 @@
 **DockFrame Hardware** holds the open hardware designs for four cards that fit the DockFrame
 modular USB-C hub. The main hub board is not in this repository.
 
-Each card has a KiCad 10 project, fabrication files and mechanical models. The current revisions
-are prepared for a prototype build. They have not been tested on assembled boards yet.
+Each card has a KiCad 10 project, fabrication files and mechanical models.
 
 The designs are open so that people can make their own cards and add them to the DockFrame
 ecosystem. A user may ask you to change an existing card or to help design a new one. For a new

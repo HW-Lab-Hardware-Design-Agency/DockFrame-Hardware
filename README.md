@@ -29,8 +29,6 @@ This repository holds the open hardware design files for the four DockFrame card
 
 The designs are published so that you can study them, build them, and use them as a starting point for **your own cards**. We want DockFrame to grow into an ecosystem of cards made by many people, and this repository is the place to share them.
 
-**Status:** these are the current design revisions, prepared for the next prototype build. They have not been validated on assembled boards yet. Build and test a prototype before you commit a design based on these files to production.
-
 ## Cards
 
 | Card | What it is | PCB | Electrical | Mechanical |
