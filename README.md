@@ -18,7 +18,6 @@
   <a href="https://www.kicad.org"><img src="https://img.shields.io/badge/KiCad-10-314CB0" alt="KiCad 10"></a>
   <a href="https://dockframe.com"><img src="https://img.shields.io/badge/website-dockframe.com-D31027" alt="Website"></a>
   <a href="https://docs.dockframe.com"><img src="https://img.shields.io/badge/docs-docs.dockframe.com-blue" alt="Documentation"></a>
-  <a href="https://deepwiki.com/HW-Lab-Hardware-Design-Agency/DockFrame-Hardware"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
   <a href="https://www.crowdsupply.com/hw-media-lab/dockframe"><img src="https://img.shields.io/badge/view_on-CrowdSupply-099" alt="View on Crowd Supply"></a>
 </p>
 
