@@ -1,0 +1,11 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "STL6P3LLH6") (type "KiCad") (uri "${KIPRJMOD}/schlib/STL6P3LLH6.kicad_sym") (options "") (descr "Project symbols"))
+	(lib (name "TexasInstruments") (type "KiCad") (uri "${KIPRJMOD}/schlib/TexasInstruments.kicad_sym") (options "") (descr "Project symbols"))
+	(lib (name "Diodes") (type "KiCad") (uri "${KIPRJMOD}/schlib/Diodes.kicad_sym") (options "") (descr "Project symbols"))
+	(lib (name "antmicroUSBConnectors") (type "KiCad") (uri "${KIPRJMOD}/schlib/antmicroUSBConnectors.kicad_sym") (options "") (descr "Project symbols, rebuilt from the schematic cache"))
+	(lib (name "SY8089A1AAC") (type "KiCad") (uri "${KIPRJMOD}/schlib/SY8089A1AAC.kicad_sym") (options "") (descr "Project symbols, rebuilt from the schematic cache"))
+	(lib (name "semi-opto-generic") (type "KiCad") (uri "${KIPRJMOD}/schlib/semi-opto-generic.kicad_sym") (options "") (descr "Project symbols, rebuilt from the schematic cache"))
+	(lib (name "ESP32-S3R8") (type "KiCad") (uri "${KIPRJMOD}/schlib/ESP32-S3R8.kicad_sym") (options "") (descr "Project symbols, rebuilt from the schematic cache"))
+	(lib (name "powersupply-card") (type "KiCad") (uri "${KIPRJMOD}/schlib/powersupply-card.kicad_sym") (options "") (descr "Placed symbols that diverged from the stock library"))
+)

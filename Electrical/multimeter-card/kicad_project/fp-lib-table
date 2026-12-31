@@ -1,0 +1,6 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "AMASS") (type "KiCad") (uri "${KIPRJMOD}/AMASS.pretty") (options "") (descr ""))
+	(lib (name "multimeter-card") (type "KiCad") (uri "${KIPRJMOD}/pcblib/multimeter-card.pretty") (options "") (descr "Project-specific footprints"))
+	(lib (name "WUXI_MAXINMICRO") (type "KiCad") (uri "${KIPRJMOD}/pcblib/WUXI_MAXINMICRO.pretty") (options "") (descr "Project transformer footprint"))
+)

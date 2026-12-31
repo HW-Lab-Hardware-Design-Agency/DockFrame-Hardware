@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP 47948-0001
+D Molex SMT Antenna 47948-0001, 2400  2483.5 MHz
+K
+F https://www.molex.com/webdocs/datasheets/pdf/en-us/0479480001_ANTENNAS.pdf
+$ENDCMP
+#
+#End Doc Library

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "dockframe-usb3")(type "KiCad")(uri "${KIPRJMOD}/pcblib/dockframe-usb3.pretty")(options "")(descr "Project-local footprints for dockframe-usb3-dual-expansion"))
+)

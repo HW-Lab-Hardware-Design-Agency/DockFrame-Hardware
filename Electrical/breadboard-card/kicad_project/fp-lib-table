@@ -1,0 +1,8 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "AMASS") (type "KiCad") (uri "${KIPRJMOD}/AMASS.pretty") (options "") (descr ""))
+	(lib (name "SHOUHAN") (type "KiCad") (uri "${KIPRJMOD}/pcblib/SHOUHAN.pretty") (options "") (descr ""))
+	(lib (name "richco") (type "KiCad") (uri "${KIPRJMOD}/pcblib/richco.pretty") (options "") (descr ""))
+	(lib (name "DockFrame_BreadBoard") (type "KiCad") (uri "${KIPRJMOD}/pcblib/DockFrame_BreadBoard.pretty") (options "") (descr "Footprints made for the BreadBoard card"))
+	(lib (name "DockFrame_USB3") (type "KiCad") (uri "${KIPRJMOD}/pcblib/DockFrame_USB3.pretty") (options "") (descr "Footprints copied from dockframe-usb3-dual-expansion"))
+)

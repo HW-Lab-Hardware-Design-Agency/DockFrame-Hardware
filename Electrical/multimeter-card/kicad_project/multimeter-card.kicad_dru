@@ -1,0 +1,121 @@
+(version 1)
+
+# Rule order matters: when several rules match, the LAST one in this file wins.
+# The two HV_IN rules go first so that every later, more specific rule
+# (isolation barrier, intra-package, divider node, switch nodes) overrides them.
+
+# Voltmeter input after F1: IN_V_AFE+ and, behind relay U15, the high side of
+# R22/C35. Both carry the full input (60 V range, about 90 V while D9 clamps).
+# IPC-2221B B2 (uncoated external), 51-150 V = 0.6 mm. Outer layers only.
+# The unnumbered J1/J2 mounting legs are floating metal and are excluded.
+# Kept first so that the stricter HV_IN and isolation rules below still win.
+
+(rule "voltmeter_input_0.6mm"
+	(layer outer)
+	(constraint clearance (min 0.6mm))
+	(condition "(A.NetName == '/VOLTMETER_AFE/IN_V_AFE+' || A.NetName == 'Net-(C35-Pad1)') && !(B.Type == 'Pad' && B.Pad_Number == '' && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2')))"))
+
+# The board is built WITHOUT conformal coating (decision of 12 Dec 2026).
+# The HV_IN netclass keeps 2.5 mm, which is IPC-2221B B2 (uncoated external,
+# 301-500 V). This rule lowers it to 0.8 mm, which on an uncoated board is
+# valid only up to 150 V: IPC-2221B B2, 51-150 V = 0.6 mm. J1 is therefore
+# limited to 150 V peak; the earlier 230 VAC withstand target (which relied on
+# coating, IPC-2221B A5/A7) is withdrawn. See engineering/FABRICATION_NOTES.md.
+
+(rule "hv_in_uncoated_150v_peak"
+	(constraint clearance (min 0.8mm))
+	(condition "A.hasNetclass('HV_IN') || B.hasNetclass('HV_IN')"))
+
+# J1 and J2 (input jacks): 2.5 mm around their pads against any HV_IN item,
+# kept from the earlier 311 V layout. More than the 0.6 mm needed at 150 V peak.
+# There is no input fuse (issue #26), so F4/F5 are no longer listed here.
+
+(rule "hv_in_jack_pads"
+	(constraint clearance (min 2.5mm))
+	(condition "(A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && (A.hasNetclass('HV_IN') || B.hasNetclass('HV_IN'))) || (B.Type == 'Pad' && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2')) && (A.hasNetclass('HV_IN') || B.hasNetclass('HV_IN')))"))
+
+# Isolation barrier (issue #7).
+# Host / USB domain = every net reachable from GND_ISO without passing through
+# the three permitted crossing parts U1, TR1 and C44. Everything else is the
+# measurement domain. If a net is added on the host side, add it to BOTH rules.
+
+(rule "isolation_barrier_5.5mm"
+	(constraint clearance (min 5.5mm))
+	(condition "(A.NetName == 'GND_ISO' || A.NetName == 'VBUS' || A.NetName == '/V_BUS_IN' || A.NetName == '/DD_UPSTREAM?' || A.NetName == '/USB_ISO/USB2_DP_?' || A.NetName == 'Net-(J3-*' || A.NetName == 'unconnected-(J3-*' || A.NetName == 'Net-(U1-PDEN)' || A.NetName == 'Net-(U4-D?)') && !(B.NetName == 'GND_ISO' || B.NetName == 'VBUS' || B.NetName == '/V_BUS_IN' || B.NetName == '/DD_UPSTREAM?' || B.NetName == '/USB_ISO/USB2_DP_?' || B.NetName == 'Net-(J3-*' || B.NetName == 'unconnected-(J3-*' || B.NetName == 'Net-(U1-PDEN)' || B.NetName == 'Net-(U4-D?)')"))
+
+# Bounded exception: C44 (1 nF X1/Y2, 2220) is the intentional Y-capacitor
+# crossing. 3.3 mm is the pad-to-pad gap intrinsic to the package. It applies
+# only when BOTH items touch the B.Cu rule area named 'C44_crossing', which
+# bounds C44's pads and their connection stubs. Later rules take priority.
+
+(rule "isolation_barrier_C44_3.3mm"
+	(constraint clearance (min 3.3mm))
+	(condition "A.intersectsArea('C44_crossing') && B.intersectsArea('C44_crossing') && (A.NetName == 'GND_ISO' || A.NetName == 'VBUS' || A.NetName == '/V_BUS_IN' || A.NetName == '/DD_UPSTREAM?' || A.NetName == '/USB_ISO/USB2_DP_?' || A.NetName == 'Net-(J3-*' || A.NetName == 'unconnected-(J3-*' || A.NetName == 'Net-(U1-PDEN)' || A.NetName == 'Net-(U4-D?)') && !(B.NetName == 'GND_ISO' || B.NetName == 'VBUS' || B.NetName == '/V_BUS_IN' || B.NetName == '/DD_UPSTREAM?' || B.NetName == '/USB_ISO/USB2_DP_?' || B.NetName == 'Net-(J3-*' || B.NetName == 'unconnected-(J3-*' || B.NetName == 'Net-(U1-PDEN)' || B.NetName == 'Net-(U4-D?)')"))
+
+# High-voltage input (J1 / V{slash}A{slash}Ω{slash}L{slash}C, limited to 150 V peak; the
+# 311 V figures below are from the earlier, withdrawn mains target).
+# Netclass HV_IN = 2.5 mm, HV_DIV = 1.25 mm (IPC-2221B B2); HV_IN is reduced to
+# 0.8 mm by hv_in_uncoated_150v_peak above. The only pad pairs that cannot meet the
+# uncoated values are the ones inside a single HV package: R69 and C142 (1206, ~104 V
+# across each, 0.6 mm needed) and Q8 (DPAK drain tab vs gate/source, part rated 600 V).
+# Crowbar: Q12 (TRIAC DPAK, 600 V), U26 output pins (opto-TRIAC, 600 V) and R87 (gate resistor).
+# This exception applies only between two pads of the same one of those footprints.
+
+(rule "hv_input_intra_package"
+	(constraint clearance (min 0.6mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('R69') && B.memberOfFootprint('R69')) || (A.memberOfFootprint('C142') && B.memberOfFootprint('C142')) || (A.memberOfFootprint('Q8') && B.memberOfFootprint('Q8')) || (A.memberOfFootprint('Q12') && B.memberOfFootprint('Q12')) || (A.memberOfFootprint('U26') && B.memberOfFootprint('U26')) || (A.memberOfFootprint('R87') && B.memberOfFootprint('R87')))"))
+
+# The input net and the first divider node never differ by more than ~104 V
+# (one 30M resistor of three at 311 V in): IPC-2221B B2 101-150 V = 0.6 mm.
+
+(rule "hv_input_to_divider_node"
+	(constraint clearance (min 0.6mm))
+	(condition "(A.hasNetclass('HV_IN') && B.hasNetclass('HV_DIV')) || (A.hasNetclass('HV_DIV') && B.hasNetclass('HV_IN'))"))
+
+# Second divider tap, Net-(C143-Pad2) (R70/R71, C143/C144). It is in HV_DIV so
+# that the inner-plane pullback (HV_pullback_0.8mm areas) covers it, but it only
+# carries one third of the input (~104 V at 311 V in, ~20 V at the 60 V limit).
+# Against the first divider node (~104 V apart), D7-COM and every low-voltage
+# net (<= ~104 V apart) IPC-2221B B2 101-150 V = 0.6 mm applies, not the 1.25 mm
+# of the class. Against HV_IN the 0.8 mm of hv_in_uncoated_150v_peak is kept.
+
+(rule "hv_divider_tap"
+	(constraint clearance (min 0.6mm))
+	(condition "(A.NetName == 'Net-(C143-Pad2)' && !B.hasNetclass('HV_IN')) || (B.NetName == 'Net-(C143-Pad2)' && !A.hasNetclass('HV_IN'))"))
+
+(rule "hv_input_to_divider_tap"
+	(constraint clearance (min 0.8mm))
+	(condition "(A.NetName == 'Net-(C143-Pad2)' && B.hasNetclass('HV_IN')) || (B.NetName == 'Net-(C143-Pad2)' && A.hasNetclass('HV_IN'))"))
+
+# Series switch Q8/Q9 internal nodes. SW_S1, SW_M, SW_S2 and SW_G are HV_IN
+# (2.5 mm) because the whole switch floats at the input potential, but between
+# themselves they never differ by more than ~0.65 V (4.3 A x R79/R80 0.15 ohm)
+# or the ~8 V gate drive. Q10/Q11 bases (MMBT3904, 100R to SW_S1/SW_S2) sit
+# within one Vbe of SW_M and are included. IPC-2221B B2 0-30 V = 0.1 mm; 0.2 mm used. Lets the
+# R79/R80 1206 pads (~1.85 mm apart) be routed. Against any other net the
+# HV_IN clearance still applies (0.8 mm, see hv_in_uncoated_150v_peak).
+
+(rule "hv_switch_internal_nodes"
+	(constraint clearance (min 0.2mm))
+	(condition "(A.NetName == '/PROTECTION/SW_S1' || A.NetName == '/PROTECTION/SW_M' || A.NetName == '/PROTECTION/SW_S2' || A.NetName == '/PROTECTION/SW_G' || A.NetName == 'Net-(Q10-B)' || A.NetName == 'Net-(Q11-B)') && (B.NetName == '/PROTECTION/SW_S1' || B.NetName == '/PROTECTION/SW_M' || B.NetName == '/PROTECTION/SW_S2' || B.NetName == '/PROTECTION/SW_G' || B.NetName == 'Net-(Q10-B)' || B.NetName == 'Net-(Q11-B)')"))
+
+# Q8 drain/DET_IN pad (pad 2, B.Cu) vs the four unnumbered mounting pads of J1.
+# The mounting legs of the Amass 24.245 are NOT connected to the contact
+# (confirmed by Pedro, 21 Nov 2026): they are floating metal, plated
+# through all four layers. A floating leg can bridge two gaps in series
+# (HV -> leg -> other net), so the check is: in every such chain, at least one
+# gap must meet the full value for its surface on its own.
+#  - F.Cu, under the jack body: every HV net is >= 2.63 mm from every J1 leg.
+#  - B.Cu: the board is uncoated and limited to 150 V peak, so IPC-2221B B2
+#    51-150 V = 0.6 mm applies to this gap; the rule keeps 0.8 mm.
+#    Measured: 0.84 mm (leg 0) and 1.02 mm (leg 1).
+#  - Inner layers: no HV net near the legs.
+# The chain argument holds even if the four legs are one piece of metal.
+# The J1-J2 leg gap (0.29 mm) and the legs-to-IN_V_AFE+ gaps carry no voltage
+# because the legs are floating. Raising the J1 limit above 150 V peak
+# would need 2.5 mm here (uncoated) or a coated solder side.
+
+(rule "q8_det_in_vs_j1_mounting_pads"
+	(layer "B.Cu")
+	(constraint clearance (min 0.8mm))
+	(condition "(A.memberOfFootprint('Q8') && A.Pad_Number == '2' && B.memberOfFootprint('J1') && B.Pad_Number == '') || (B.memberOfFootprint('Q8') && B.Pad_Number == '2' && A.memberOfFootprint('J1') && A.Pad_Number == '')"))

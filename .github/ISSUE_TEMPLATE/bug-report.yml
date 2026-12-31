@@ -1,0 +1,43 @@
+name: Design issue
+description: Report a problem in a schematic, layout, fabrication file or mechanical model
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: card
+    attributes:
+      label: Card
+      options:
+        - Multimeter Card
+        - Power Supply Card
+        - BreadBoard Card
+        - Mini Hub Card
+        - Repository or documentation
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File and commit
+      description: Path of the file and the commit you looked at
+      placeholder: Electrical/multimeter-card/kicad_project/multimeter-card.kicad_pcb @ abc1234
+  - type: textarea
+    id: what
+    attributes:
+      label: What you found
+      description: Reference designators, net names or coordinates help a lot. Add screenshots or measurements if you have them.
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Tool version
+      description: KiCad or FreeCAD version you used, if relevant
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: test
+    attributes:
+      label: Assembled board
+      description: If you saw this on a real board, give the revision printed on it and how you tested.

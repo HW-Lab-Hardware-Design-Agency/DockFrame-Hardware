@@ -1,0 +1,37 @@
+(version 1)
+
+# Nets USB matcheados por nombre, no por netclass: los del sheet
+# "/USBC-3 HUB Controller/" no caen en los patrones de USB3_SS / USB2.
+#   *SS*                                  -> SSTX/SSRX/SSTTX/COM (USB3)
+#   *USB_DN?P/N, *USB2_DP_?, *USB_D?_DN?  -> USB2 D+/D-
+# USB3_SS tiene clearance 0.25mm: no entra entre pads de paso 0.4mm (U3, U39,
+# U40), en los USB-C ni junto a las vías de GND. Se baja a 0.15mm contra todo.
+(rule "USB clearance"
+   (constraint clearance (min 0.15mm))
+   (condition "(A.NetName == '*SS*' || A.NetName == '*USB_DN?P' || A.NetName == '*USB_DN?N' || A.NetName == '*USB2_DP_?' || A.NetName == '*USB_D?_DN?') || (B.NetName == '*SS*' || B.NetName == '*USB_DN?P' || B.NetName == '*USB_DN?N' || B.NetName == '*USB2_DP_?' || B.NetName == '*USB_D?_DN?')")
+)
+
+# P/N del mismo par: el gap lo fija diff_pair_gap (0.2mm) del netclass.
+(rule "USB diff pair intra-par"
+   (constraint clearance (min 0.1mm))
+   (condition "A.isCoupledDiffPair()")
+)
+# Skew intra-par. Objetivo que toma Route > Tune Skew of a Differential Pair.
+#   USB3 SS: 0.1mm (< 5 mil).  USB2: 1.25mm.
+(rule "USB3 SS skew"
+   (constraint skew (max 0.1mm) (within_diff_pairs))
+   (condition "A.inDiffPair('*SS*')")
+)
+
+(rule "USB2 skew"
+   (constraint skew (max 1.25mm) (within_diff_pairs))
+   (condition "A.inDiffPair('/USB_DN?') || A.inDiffPair('/USB2_DP*')")
+)
+
+# DN1 TX (U3 -> C3/C5 -> U39): el escalon de pines de U3 desfasa el tramo antes
+# de los capacitores de AC (+ largo 0.72mm) y el tramo siguiente lo compensa
+# (- largo 0.76mm). Canal completo U3->U39: skew 0.04mm. KiCad mide por net.
+(rule "DN1 TX skew compensado en C3/C5"
+   (constraint skew (max 0.8mm) (within_diff_pairs))
+   (condition "A.inDiffPair('/DN1_SSTXCOM') || A.inDiffPair('/DN1_SSTTXCOM')")
+)

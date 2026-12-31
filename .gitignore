@@ -1,0 +1,22 @@
+# KiCad local and generated files
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+_autosave-*
+*.bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+~*.lck
+
+# FreeCAD backups
+*.FCStd[0-9]*
+*.FCBak
+
+# Editor and tool folders
+.history/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.bck

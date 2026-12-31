@@ -1,0 +1,28 @@
+name: Change proposal
+description: Propose a design change or a new function before starting work on it
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: card
+    attributes:
+      label: Card
+      options:
+        - Multimeter Card
+        - Power Supply Card
+        - BreadBoard Card
+        - Mini Hub Card
+        - Repository or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What you would change and why.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Affected components, cost, board area, and anything that would need re-testing.

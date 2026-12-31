@@ -1,0 +1,8 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "AMASS") (type "KiCad") (uri "${KIPRJMOD}/pcblib/AMASS.pretty") (options "") (descr ""))
+	(lib (name "CJIANG") (type "KiCad") (uri "${KIPRJMOD}/pcblib/CJIANG.pretty") (options "") (descr ""))
+	(lib (name "TDK") (type "KiCad") (uri "${KIPRJMOD}/pcblib/TDK.pretty") (options "") (descr ""))
+	(lib (name "smd-non-ipc") (type "KiCad") (uri "${KIPRJMOD}/pcblib/smd-non-ipc.pretty") (options "") (descr ""))
+	(lib (name "Microcontroller") (type "KiCad") (uri "${KIPRJMOD}/pcblib/Microcontroller.pretty") (options "") (descr ""))
+)
